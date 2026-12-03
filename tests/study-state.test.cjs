@@ -81,3 +81,59 @@ test('mobile gesture distinguishes horizontal paging from vertical reading scrol
   assert.match(html,/touch-action:pan-y/);
   assert.match(html,/env\(safe-area-inset-bottom\)/);
 });
+
+// Check every field against the independently reconstructed source stream.
+// This catches missing spans, invented keyword colors, and accidental theme transforms.
+test('every card answer, note and mnemonic preserves text; color comes only from a full source match',()=>{
+  const app=boot();
+  const data=JSON.parse(app.run('JSON.stringify(DATA)'));
+  const results=JSON.parse(app.run('JSON.stringify(CARDS.map(c=>({id:c.studyId, fields:[...c.a,...(c.tip?[c.tip]:[]),...(c.note?[c.note]:[])].map(t=>({t,result:resolveSourceSpans(t,c.no)})),html:renderAnswerContent(c)})))'));
+  const counts={exact:0,ambiguous:0,unmatched:0};
+  for(let i=0;i<data.cards.length;i++){
+    const c=data.cards[i],r=results[i];
+    const src=data.raw[c.no].flat().flatMap(([t,color])=>[...t].filter(x=>!/\s/u.test(x)).map(ch=>[ch,color]));
+    const plain=src.map(x=>x[0]).join('');
+    const original=[...c.a,...(c.tip?[c.tip]:[]),...(c.note?[c.note]:[])];
+    assert.equal(r.id,c.studyId);
+    assert.equal(r.fields.length,original.length);
+    for(let j=0;j<original.length;j++){
+      const {t,result}=r.fields[j];
+      assert.equal(t,original[j]);assert.equal(result.spans.map(x=>x[0]).join(''),t);
+      const wanted=t.replace(/\s/gu,'');
+      const variants=new Set();
+      // Array.from handles any supplementary characters in the source text.
+      for(let k=0;k<src.length;k++){
+        if(src.slice(k,k+[...wanted].length).map(x=>x[0]).join('')===wanted)
+          variants.add(src.slice(k,k+[...wanted].length).map(x=>x[1]).join('|'));
+      }
+      const expected=variants.size===1?'exact':variants.size>1?'ambiguous':'unmatched';
+      assert.equal(result.status,expected,c.studyId+': '+t);
+      counts[expected]++;
+      if(expected==='exact'){
+        const actual=result.spans.flatMap(([text,color])=>[...text].filter(x=>!/\s/u.test(x)).map(()=>color)).join('|');
+        assert.equal(actual,[...variants][0]);
+      }else assert.deepEqual(result.spans,[[t,null]]);
+    }
+    assert.equal((r.html.match(/<li data-source-status=/g)||[]).length,c.a.length);
+    assert.equal(r.html.includes('class="source-check"'),r.fields.some(f=>f.result.status!=='exact'));
+    assert.doesNotMatch(r.html,/class="hl |class="dim"/);
+  }
+  assert.equal(results.length,280);
+  assert.deepEqual(counts,{exact:386,ambiguous:22,unmatched:358});
+});
+test('all 100 source excerpts render their exact colors and lines in both themes',()=>{
+  const app=boot(),data=JSON.parse(app.run('JSON.stringify(DATA)'));
+  const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  for(const [no,rows] of Object.entries(data.raw)){
+    const expected=rows.map(row=>'<div class="source-line">'+row.map(([text,color])=>`<span class="source-span" data-c="${color}" style="color:${color}">${esc(text)}</span>`).join('')+'</div>').join('');
+    assert.equal(app.run(`renderRawRows("${no}")`),expected);
+  }
+  const light=app.run('renderAnswerContent(CARDS[0])');
+  app.run('setTheme("dark");openRaw("001")');
+  assert.equal(app.run('renderAnswerContent(CARDS[0])'),light);
+  assert.ok(app.element('#rawBody').innerHTML.includes('style="color:#3733bb">共产主义者同盟'));
+  app.run('setTheme("light");goTo(1);revealAnswer();save()');
+  const next=boot(app.storage);
+  assert.equal(next.state().session.cardId,'card-0001');
+  assert.match(next.run('renderAnswerContent(current())'),/style="color:#c22f24">人民性/);
+});

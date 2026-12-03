@@ -512,6 +512,51 @@ body{padding-bottom:calc(var(--dock-height) + 18px)}
 @media(max-width:820px){.front{min-height:200px}.study-dock{padding-left:10px;padding-right:10px}.panel-left.collapsed .ptitle{margin-bottom:0}}
 @media(max-width:520px){.dock-main{grid-template-columns:60px minmax(0,1fr) 60px;gap:5px}.study-dock .btn{font-size:11px}.study-dock .grade button{font-size:11px;flex-direction:column}.study-dock .grade kbd{display:none}.dock-meta{font-size:10px}.study-summary{font-size:11.5px}.face{padding-right:16px}.front .face-foot .hint{white-space:normal}.card-stack{margin-right:6px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* 原册内容与网站主题分离：始终使用原册色值，不添加语义高亮。 */
+.answer-paper,.source-paper{
+  --source-bg:#fffdf8;--source-ink:#26221c;
+  background:var(--source-bg);color:var(--source-ink);
+  color-scheme:light;min-width:0;font-synthesis:none;
+}
+.stage:has(.answer-reveal.open){position:relative;z-index:100}
+.answer-paper{border:1px solid #dcd4c6;padding:clamp(14px,2.1vw,24px);border-radius:2px}
+.answer-paper .answers{margin:0;padding:0;display:grid;gap:.85em;list-style:none}
+.answer-paper .answers li,.answer-paper .answers li.one{
+  color:var(--source-ink);font-size:clamp(16px,1.35vw,19px);font-weight:400;
+  line-height:1.85;letter-spacing:0;margin:0;padding:0;position:static;
+  white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;line-break:strict;text-wrap:wrap;
+}
+.answer-paper .answers li::before{content:none}
+.answer-text{display:block;min-width:0}
+.answer-text.numbered{padding-inline-start:1.8em;text-indent:-1.8em}
+.answer-paper .answer-annotation{display:block;color:#655c50;font-family:var(--serif);font-size:11px;line-height:1.6;margin:0 0 10px}
+.answer-paper .answer-origin{display:block;color:#655c50;font-size:11px;line-height:1.5;margin-bottom:3px}
+.answer-paper .source-span,.source-paper .source-span{font-weight:inherit;font-style:inherit;text-decoration:inherit}
+.answer-paper .extra{margin-top:18px;gap:12px}
+.answer-paper .tipbar,.answer-paper .notebar{
+  border:0;border-top:1px solid #e5ddcf;background:none;color:var(--source-ink);
+  padding:12px 0 0;font-size:16px;line-height:1.85;letter-spacing:0;white-space:pre-wrap;
+}
+.answer-paper .tipbar b,.answer-paper .notebar b{font-size:11px;color:#655c50;font-weight:600;letter-spacing:.08em;margin-bottom:4px;opacity:1}
+.source-check{margin-top:18px;border-top:1px solid #e5ddcf;padding-top:12px}
+.source-check summary{cursor:pointer;font-size:13px;font-weight:600;line-height:1.6;color:#655c50}
+.source-check .source-paper{margin-top:10px}
+.source-explanation{font-size:12px;line-height:1.65;margin:0 0 10px;color:#655c50}
+.source-paper .source-line{
+  font-family:var(--serif);font-size:clamp(15px,1.25vw,17px);font-weight:400;
+  line-height:1.85;letter-spacing:0;white-space:pre-wrap;overflow-wrap:anywhere;
+  word-break:normal;line-break:strict;text-wrap:wrap;margin:0;padding:0;
+}
+.source-paper .source-line+.source-line{margin-top:3px}
+.source-paper .source-line:empty{min-height:1em}
+#rawModal .source-paper{padding:clamp(14px,2.4vw,28px);border:1px solid #dcd4c6;border-radius:2px}
+@media(max-width:520px){
+  .back{padding-left:15px;padding-right:15px}
+  .answer-paper{padding:12px}
+  .answer-paper .answers li,.answer-paper .answers li.one,.answer-paper .tipbar,.answer-paper .notebar{font-size:16px;line-height:1.8}
+  .answer-paper .extra{margin-top:14px}
+}
 </style>
 </head>
 <body data-page-node-id="5f0vTHTDxoGtuwQiJFf2na">
@@ -602,15 +647,7 @@ body{padding-bottom:calc(var(--dock-height) + 18px)}
 
       <div data-page-node-id="N9yH0pPDOMxNZuh1Crvynv" class="cardlet">
         <h3 data-page-node-id="6piWGbrCKtn49yfraJjleq"><!--pnid:oOZJt6Yjnu97XwZWVoP0b7-->原册配色 <small data-page-node-id="6PIWmbuxOHcyrsAutSmwSG"><!--pnid:QGYNwjXFM1nTS89zvcSkjL-->COLOR KEY</small></h3>
-        <div data-page-node-id="nS1g69rnHm5RbvWy893eU4" class="legend">
-          <div data-page-node-id="oa0VEi2yGKSGRoVKsIBLcL"><em data-page-node-id="XrqGjOHsn0fqtg8rJFHAAu" class="hl r"><!--pnid:SPmjeb1nOo2fCu8OR4rpFu-->核心必记</em><span data-page-node-id="tQs8fhi75CK30atosJk5EW"><!--pnid:qya2jDEK8dkmwnOOSAyI2i-->红 · 必须记住的词</span></div>
-          <div data-page-node-id="QisuXpgJqQUqOCbsM9r1up"><em data-page-node-id="UYct6GbfuexwQpzKClkGs3" class="hl o"><!--pnid:Xa9R2xh5UZjeN4EOwje7IW-->答案结论</em><span data-page-node-id="t05rNZMIepLYyxIUCxABSD"><!--pnid:bH8q1se53o2k8j9Aizjfx0-->橙 · 对应关系的结论</span></div>
-          <div data-page-node-id="LiDfZogJXUeWH10n3aRl6g"><em data-page-node-id="NoaehZglgp7doT3bNUf7EX" class="hl b"><!--pnid:E9mozMJpPANfEupse3SLzP-->题干要点</em><span data-page-node-id="VV4uM5Rg7WWBlMhAe5rAB1"><!--pnid:LzNyLgo8a1OwoR73zFbqBy-->蓝 · 情境与陈述</span></div>
-          <div data-page-node-id="6KOwGP55R5FIpC7VDBCL7p"><em data-page-node-id="e667Z7S2uKqWsAvPgnaZVO" class="hl i"><!--pnid:UwQAg2NUqZkO3uulCN0dex-->关键对应</em><span data-page-node-id="u8GresvJnMGgm1HhCUq6Ra"><!--pnid:DTqlkQ4bDeBYIixJv9KYrX-->靛 · 主体与对应项</span></div>
-          <div data-page-node-id="HFG0AdGWjqMFYC5cHajO6l"><em data-page-node-id="5nM5uXhSGLpxovSrRbYZ6h" class="hl p"><!--pnid:oxaWnUCSXxcfyXLRDQCeJO-->口诀助记</em><span data-page-node-id="e4Pp0zhvQy5H5qrDc0Ixx6"><!--pnid:OplL02UAwjPPQJWdL5XRs6-->紫 · 速记口诀</span></div>
-          <div data-page-node-id="LVsJTa8Wpl9v8LT0DY8rvU"><em data-page-node-id="zaeTszcQ9A5bxOtmICa1P2" class="swatch sw-gray"><!--pnid:p2PDeD5dxhDt6K21jW7Jsj-->灰黑略读</em><span data-page-node-id="2yJhMOVH0qJLSGIAIq1qhW"><!--pnid:LdFCV4StN3jRaZc1lzv3ol-->灰 · 读过去即可</span></div>
-        </div>
-        <p data-page-node-id="1JsHZpSbk4OJKz7kCN8gAe" class="legend-note"><!--pnid:igZhfV0bRMPsPYEdZ6hZNG-->原册以彩色标出核心词、灰黑色为铺垫文字：「只关注彩色，灰黑色部分读过去即可」。答案区可打开原册彩色原文对照；夜间模式会自动提亮以保可读，也可一键切回原色纸张逐字核对。</p>
+        <p class="legend-note">答案的字色只来自原册摘录，网页不再按关键词、标题或编号分配颜色。整理文字若无法与原文逐字对应，将以普通文字显示，并提供原册对照。夜间模式也保持原文字色不变。</p>
       </div>
 
       <div data-page-node-id="OUrv4gOahRMFIi0rfzv1M0" class="cardlet">
@@ -661,10 +698,9 @@ body{padding-bottom:calc(var(--dock-height) + 18px)}
     <div data-page-node-id="FyZWP4dWmGoLOx3iOS9Qbn" class="modal-head">
       <div data-page-node-id="tOvQ7HXUIMrZjpNQhzjs75">
         <h2 data-page-node-id="Caq7fFU97RYExMFYvcHyQK"><!--pnid:JnYvwAVMQIVcp3Ilv0EEhh-->原册彩色原文 <span data-page-node-id="Px0HkC30OdNRdVfxXQ9u1j" id="rawNo" style="font-family:var(--mono); font-size:14px; color:var(--red)"></span></h2>
-        <p data-page-node-id="Oi4VT752PVDCkQtl3w5860"><!--pnid:tqFsCg6VLZ9ek7joaqYOkH-->SOURCE FACSIMILE / 按 PDF 原始配色还原 · 夜间自动提亮保可读</p>
+        <p data-page-node-id="Oi4VT752PVDCkQtl3w5860"><!--pnid:tqFsCg6VLZ9ek7joaqYOkH-->SOURCE FACSIMILE / 按原册摘录的字色与行序展示</p>
       </div>
       <div data-page-node-id="g9XlLu1BAO4axVvPX1xegL" class="modal-actions">
-        <button data-page-node-id="dOGCp3wZxO3lmF0fHweQhm" class="paperswitch" id="paperSwitch" title="切回米白纸张 + PDF 原始字色，便于逐字核对"><!--pnid:OcNDhZmFJcOIAEw3WGFO8i-->▤ 原色纸张</button>
         <button data-page-node-id="I4dkM0Jcf8Ywi2DkFkH1lk" class="modal-close" data-rawclose="1"><!--pnid:wsMEKHuWjLv7NRzKMjCxBT-->×</button>
       </div>
     </div>
@@ -745,6 +781,84 @@ function paint(t, no, useDim){
   }
   out += esc(t.slice(pos[n.length-1]+1));
   return out;
+}
+
+/* ===== 答案字色：完整原文片段的直接对应（仅忽略排版空白） =====
+ * RAW 已保存每一原文字段的色值；卡片整理文字可能与原文不同。
+ * 只在完整字段存在唯一色值序列时直接复制，不逐词猜测、不使用 CM/GLOBAL。
+ * 不匹配或有多个不同色值序列时保留整理文本，无原册色值；另呈现原册全文。
+ * 当前仓库 RAW 仅含 [text,color]，没有可验证的粗体、下划线或段落层级元数据。
+ */
+const SOURCE_COLOR = /^#[0-9a-f]{6}$/i;
+const SOURCE_INDEX=new Map();
+for(const [no,rows] of Object.entries(RAW)){
+  let text='',colors=[];
+  for(const row of rows) for(const [part,color] of row){
+    for(const char of part){
+      if(/\s/u.test(char))continue;
+      text+=char;
+      // Index uses JS UTF-16 units, matching String.indexOf.
+      for(let i=0;i<char.length;i++) colors.push(color);
+    }
+  }
+  SOURCE_INDEX.set(no,{text,colors});
+}
+function resolveSourceSpans(value,no){
+  const text=String(value??''), compact=text.replace(/\s/gu,'');
+  const ref=SOURCE_INDEX.get(no);
+  const neutral=status=>({status,spans:[[text,null]]});
+  if(!compact||!ref)return neutral('unmatched');
+  let at=-1,chosen=null,signature=null;
+  while((at=ref.text.indexOf(compact,at+1))!==-1){
+    const colors=ref.colors.slice(at,at+compact.length);
+    if(colors.some(color=>!SOURCE_COLOR.test(color)))return neutral('unmatched');
+    const sig=colors.join('|');
+    if(signature!==null&&signature!==sig)return neutral('ambiguous');
+    signature=sig;chosen=colors;
+  }
+  if(!chosen)return neutral('unmatched');
+  let pos=0;const spans=[];
+  for(const char of text){
+    // Spaces have no visible paint. Keep the existing card's exact text.
+    const color=/\s/u.test(char)?null:chosen[pos];
+    if(!/\s/u.test(char))pos+=char.length;
+    if(spans.length&&spans[spans.length-1][1]===color)spans[spans.length-1][0]+=char;
+    else spans.push([char,color]);
+  }
+  return {status:'exact',spans};
+}
+function sourceSpan(text,color){
+  // Literal stored hex value only; no theme-dependent colors or inferred weights.
+  return SOURCE_COLOR.test(color||'')?`<span class="source-span" data-c="${color}" style="color:${color}">${esc(text)}</span>`:esc(text);
+}
+const renderSourceSpans=spans=>spans.map(([text,color])=>sourceSpan(text,color)).join('');
+function renderRawRows(no){
+  return (RAW[no]||[]).map(row=>`<div class="source-line">${renderSourceSpans(row)}</div>`).join('');
+}
+function renderAnswerField(result){
+  const origin=result.status==='exact'?'':`<span class="answer-origin">整理文字 · ${result.status==='ambiguous'?'原册存在不同字色对应':'未找到逐字对应原文'}</span>`;
+  const text=result.spans.map(([t])=>t).join('');
+  const numbered=/^\s*(?:[①②③④⑤⑥⑦⑧⑨⑩]|\d+[.、）]|[（(]\d+[）)])/u.test(text);
+  return origin+`<span class="answer-text${numbered?' numbered':''}">${renderSourceSpans(result.spans)}</span>`;
+}
+function renderAnswerContent(c){
+  const answers=c.a.map(x=>resolveSourceSpans(x,c.no));
+  const tip=c.tip?resolveSourceSpans(c.tip,c.no):null;
+  const note=c.note?resolveSourceSpans(c.note,c.no):null;
+  const uncertain=[...answers,tip,note].some(r=>r&&r.status!=='exact');
+  let h='<div class="answer-paper">';
+  if(uncertain)h+='<p class="answer-annotation">下列整理文字若无法逐字核对原册字色，以普通文字呈现；原册色值见下方对照。</p>';
+  h+=`<ul class="answers">${answers.map(r=>`<li data-source-status="${r.status}">${renderAnswerField(r)}</li>`).join('')}</ul>`;
+  if(tip||note){
+    h+='<div class="extra">';
+    if(tip)h+=`<div class="tipbar" data-source-status="${tip.status}"><b>口诀 / MNEMONIC</b>${renderAnswerField(tip)}</div>`;
+    if(note)h+=`<div class="notebar" data-source-status="${note.status}"><b>辨析 / NOTE</b>${renderAnswerField(note)}</div>`;
+    h+='</div>';
+  }
+  if(uncertain&&RAW[c.no]?.length){
+    h+=`<details class="source-check" open><summary>原册彩色原文 · NO.${esc(c.no)}（展开 / 收起）</summary><div class="source-paper"><p class="source-explanation">下列为该编号的完整原册摘录，可能包含同一考点下的其他题目；按保存的行序与色值显示。</p>${renderRawRows(c.no)}</div></details>`;
+  }
+  return h+'</div>';
 }
 
 // v2 records use permanent studyId, not array index or source-page number.
@@ -889,15 +1003,10 @@ function renderCard(direction=0){
     <div class="question"><div class="q-text">${paint(c.q, c.no, false)}</div></div>
     <div class="face-foot"><span class="src">${esc(c.subject)} &nbsp;·&nbsp; ${esc(c.chapter)}</span><span class="hint">查看答案 / 空格</span></div>`;
 
-  const one = c.a.length===1;
   let bh = `${holes}<div class="face-num">${esc(c.no)}</div>
     <div class="badges">${badges.join('')}</div>
     <div class="a-label"><span>答案 / <span class="lat">ANSWER</span></span></div>
-    <ul class="answers">${c.a.map(x=>`<li class="${one?'one':''}">${paint(x, c.no, true)}</li>`).join('')}</ul>`;
-  const extra = [];
-  if(c.tip) extra.push(`<div class="tipbar"><b>口诀 / MNEMONIC</b><span class="hl p">${esc(c.tip)}</span></div>`);
-  if(c.note) extra.push(`<div class="notebar"><b>辨析 / NOTE</b>${paint(c.note, c.no, false)}</div>`);
-  if(extra.length) bh += `<div class="extra">${extra.join('')}</div>`;
+    ${renderAnswerContent(c)}`;
   if(RAW[c.no] && RAW[c.no].length) bh += `<button class="rawbtn" data-raw="${esc(c.no)}">▤ 查看原册彩色原文 · <span class="lat">NO.${esc(c.no)}</span></button>`;
   bh += `<div class="back-foot"><span>核对后选择掌握程度</span><span>${esc(c.subject)} / ${esc(c.chapter)}</span></div>`;
   $('#back').innerHTML = bh;
@@ -1053,7 +1162,7 @@ $('#clearSearch').onclick=()=>{si.value='';S.q='';$('#searchBox').classList.remo
 $('#leftTitle').onclick=()=>{if(window.innerWidth<=820)$('#leftPanel').classList.toggle('collapsed');};
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){$('#modal').classList.remove('open');$('#rawModal').classList.remove('open');return;}
-  if(e.isComposing||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||e.target.closest('input,textarea,select,button,a,[contenteditable],[role="button"]'))return;
+  if(e.isComposing||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||e.target.closest('input,textarea,select,button,a,summary,[contenteditable],[role="button"]'))return;
   if($('#modal').classList.contains('open')||$('#rawModal').classList.contains('open'))return;
   if(e.key==='t'||e.key==='T'){setTheme(isDark()?'light':'dark');return;}
   if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)primary();}
@@ -1066,7 +1175,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('click',e=>{if(e.detail>0&&e.target.closest('button'))e.target.closest('button').blur();});
 let swipe=null,suppressClickUntil=0;
 $('#stack').addEventListener('touchstart',e=>{
-  if(e.touches.length!==1||e.target.closest('button,a,input,textarea')){swipe=null;return;}
+  if(e.touches.length!==1||e.target.closest('button,a,input,textarea,summary')){swipe=null;return;}
   const t=e.touches[0];swipe={x:t.clientX,y:t.clientY,vertical:false};
 },{passive:true});
 $('#stack').addEventListener('touchmove',e=>{
@@ -1110,96 +1219,30 @@ $('#modal').addEventListener('click',e=>{ if(e.target.dataset.close) $('#modal')
 const THEME_KEY = 'kaoyan-yiyezhi-theme';
 const isDark = () => document.documentElement.getAttribute('data-theme')==='dark';
 
-/* 夜间下把 PDF 原始色保色相提亮：灰黑字→中灰，彩色词→明快亮色 */
-function darkLift(hex){
-  let h=String(hex||'').replace('#','');
-  if(h.length===3) h=h.split('').map(x=>x+x).join('');
-  if(!/^[0-9a-fA-F]{6}$/.test(h)) return hex;
-  const r=parseInt(h.slice(0,2),16)/255, g=parseInt(h.slice(2,4),16)/255, b=parseInt(h.slice(4,6),16)/255;
-  const mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(mx+mn)/2, d=mx-mn;
-  let s=0, hu=0;
-  if(d>0){
-    s=d/(1-Math.abs(2*l-1));
-    if(mx===r) hu=((g-b)/d)%6; else if(mx===g) hu=(b-r)/d+2; else hu=(r-g)/d+4;
-    hu=(hu*60+360)%360;
-  }
-  if(s<0.16 || mx<0.22) return `hsl(38, 9%, ${Math.round((0.40+l*0.34)*100)}%)`;
-  return `hsl(${Math.round(hu)}, ${Math.round(Math.min(s,0.78)*100)}%, ${Math.round((0.63+l*0.10)*100)}%)`;
-}
-const rawPaperMode = () => $('#rawModal .modal-panel').classList.contains('paper-mode');
-function applyRawColors(){
-  const lift = isDark() && !rawPaperMode();
-  $('#rawBody').querySelectorAll('span[data-c]').forEach(sp=>{
-    if(!lift) sp.style.color = sp.dataset.c;
-    else sp.style.color = sp.closest('.rawline.head') ? 'hsl(38, 12%, 82%)' : darkLift(sp.dataset.c);
-  });
-}
 function syncThemeBtn(){
-  const d=isDark(), pm=rawPaperMode();
+  const d=isDark();
   $('#themeIcon').textContent = d?'☀':'☾';
   $('#themeText').textContent = d?'日间':'夜间';
   $('#themeBtn').title = d?'切换到日间模式（T）':'切换到夜间模式（T）';
-  $('#paperSwitch').classList.toggle('on',pm);
-  $('#paperSwitch').textContent = pm?'▤ 返回主题':'▤ 原色纸张';
-  $('#paperSwitch').title = pm?'回到当前主题配色':'切回米白纸张 + PDF 原始字色，便于逐字核对';
 }
 function setTheme(t){
   document.documentElement.setAttribute('data-theme',t);
   document.documentElement.style.colorScheme=t;
   try{ localStorage.setItem(THEME_KEY,t); }catch(e){}
-  $('#rawModal .modal-panel').classList.remove('paper-mode');
-  applyRawColors(); syncThemeBtn();
+  syncThemeBtn();
   toast(t==='dark'?'已切换到夜间模式 ☾':'已切换到日间模式 ☀');
 }
 $('#themeBtn').addEventListener('click',()=>setTheme(isDark()?'light':'dark'));
-$('#paperSwitch').addEventListener('click',()=>{
-  $('#rawModal .modal-panel').classList.toggle('paper-mode');
-  applyRawColors(); syncThemeBtn();
-});
 
-/* ===== 原册彩色原文（按 PDF 字色还原，夜间自动提亮） ===== */
-/* 纸质版因栏宽会把一句话硬拆成多行；这里合并成通顺段落，避免孤字成行、句子断裂 */
-const RAW_END = /[。！？；：…”』」）)\]】》]\s*$/;
-const RAW_NEW = /^\s*(?:[(（]\d+[)）]|\d+[.、)]|第[一二三四五六七八九十]+[大中全届次会议])/;
-/* 分节小标题：形如「中共一大 1921」「国民党一大 1924」，必须独立成行 */
-const RAW_SECT = /^[\u4e00-\u9fff]{2,10}\s*(?:19|20)\d{2}$/;
-function mergeRaw(lines){
-  const out=[];
-  const textOf = o => o.spans.map(x=>x[0]).join('').trim();
-  lines.forEach(ln=>{
-    const txt=ln.map(x=>x[0]).join(''), t=txt.trim();
-    if(!t) return;
-    const prev=out[out.length-1];
-    const isSect=RAW_SECT.test(t);
-    const startNew = RAW_NEW.test(t) || isSect;
-    // 先判续行：上一行还没收尾、本行也不是新条目，就直接拼回去（避免续行被误认成标题）
-    if(prev && !prev.head && !prev.end && !startNew){
-      prev.spans = prev.spans.concat(ln);
-      prev.end = RAW_END.test(textOf(prev));
-      return;
-    }
-    const isHead = ln.length===1 && ln[0][1]==='#26221c' && t.length<=18
-      && !/^[的地得了着在是和与及]/.test(t);
-    if(isHead){ out.push({head:true,sect:false,spans:ln.slice(),end:true}); return; }
-    const item={head:false,sect:isSect,spans:ln.slice(),end:false};
-    item.end = isSect || RAW_END.test(textOf(item));
-    out.push(item);
-  });
-  return out;
-}
+/* 原册摘录：保留原有行序和每个 span，不凭标点、字色或编号推断段落。 */
 function openRaw(no){
-  const lines = mergeRaw(RAW[no]||[]);
-  $('#rawNo').textContent = 'NO.'+no;
-  let h = '<p class="raw-note">按 PDF 原始颜色渲染：<b>彩色</b>为原册标出的核心词，<span class="dim">灰黑色</span>为略读文字。已自动合并纸质版的硬换行，让被拆断的句子连成完整段落；双栏内容仍按「左栏 → 右栏」顺序排列。<br>夜间模式下颜色自动提亮以保可读（色相对应关系不变）；点右上「原色纸张」可切回米白纸张 + 完全原始字色逐字核对。</p>';
-  lines.forEach(ln=>{
-    const cls = ln.head?'head':(ln.sect?'sect':'para');
-    h += `<div class="rawline ${cls}">` + ln.spans.map(([t,c])=>`<span data-c="${c}">${esc(t)}</span>`).join('') + '</div>';
-  });
-  if(!lines.length) h += '<div class="empty">该知识点无可提取的原文</div>';
-  $('#rawBody').innerHTML = h;
-  applyRawColors();
+  $('#rawNo').textContent='NO.'+no;
+  const rows=RAW[no]||[];
+  $('#rawBody').innerHTML=rows.length
+    ? '<p class="raw-note">按现有原册摘录的文字、原始色值和行序展示。日间与夜间均采用独立的浅色阅读区域，不改变原文字色。</p><div class="source-paper">'+renderRawRows(no)+'</div>'
+    : '<div class="empty">该知识点无可提取的原文</div>';
   $('#rawModal').classList.add('open');
-  $('#rawBody').scrollTop = 0;
+  $('#rawBody').scrollTop=0;
 }
 $('#rawModal').addEventListener('click',e=>{ if(e.target.dataset.rawclose) $('#rawModal').classList.remove('open'); });
 
