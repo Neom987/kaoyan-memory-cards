@@ -12,10 +12,10 @@ function boot(storage=new Map(),transform=s=>s){
   const elements=new Map();
   function element(sel){
     if(elements.has(sel))return elements.get(sel);
-    const classes=new Set(),attrs={};
+    const classes=new Set(),attrs={},listeners={};
     const e={style:{setProperty(){}},dataset:{},value:'',textContent:'',innerHTML:'',hidden:false,disabled:false,
       classList:{add:x=>classes.add(x),remove:x=>classes.delete(x),contains:x=>classes.has(x),toggle:(x,v)=>v?classes.add(x):classes.delete(x)},
-      querySelector:s=>element(sel+' '+s),querySelectorAll:()=>[],addEventListener(){},setAttribute:(k,v)=>attrs[k]=v,getAttribute:k=>attrs[k],
+      querySelector:s=>element(sel+' '+s),querySelectorAll:()=>[],listeners,addEventListener:(name,fn)=>listeners[name]=fn,setAttribute:(k,v)=>attrs[k]=v,getAttribute:k=>attrs[k],
       getAnimations:()=>[],animate(){},getBoundingClientRect:()=>({top:0,height:100}),focus(){},blur(){},offsetHeight:100};
     elements.set(sel,e);return e;
   }
@@ -64,4 +64,20 @@ test('reset requires two confirmations and clears historic grades',()=>{
   app.run('document.querySelector("#resetBtn").onclick()');
   assert.deepEqual(app.state().records,{});
   assert.equal(app.storage.has(LEGACY),false);
+});
+
+test('mobile gesture distinguishes horizontal paging from vertical reading scroll',()=>{
+  const app=boot(),handlers=app.element('#stack').listeners;
+  const target={closest:()=>null};
+  const gesture=(dx,dy)=>{
+    handlers.touchstart({target,touches:[{clientX:150,clientY:160}]});
+    handlers.touchmove({touches:[{clientX:150+dx,clientY:160+dy}]});
+    handlers.touchend({changedTouches:[{clientX:150+dx,clientY:160+dy}]});
+  };
+  gesture(-100,4);assert.equal(app.state().session.cardId,'card-0001');
+  gesture(100,4);assert.equal(app.state().session.cardId,'card-0000');
+  gesture(-15,110);assert.equal(app.state().session.cardId,'card-0000');
+  gesture(-25,3);assert.equal(app.state().session.cardId,'card-0000');
+  assert.match(html,/touch-action:pan-y/);
+  assert.match(html,/env\(safe-area-inset-bottom\)/);
 });
